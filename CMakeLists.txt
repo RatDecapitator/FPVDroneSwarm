@@ -13,3 +13,7 @@ find_package(pybind11 CONFIG REQUIRED)
 pybind11_add_module(drone_swarm_py python/bindings.cpp)
 target_link_libraries(drone_swarm_py PRIVATE drone_swarm_core)
 target_include_directories(drone_swarm_py PRIVATE include)
+
+if(MINGW)
+    target_link_options(drone_swarm_py PRIVATE -static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic)
+endif()
