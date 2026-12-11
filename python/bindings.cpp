@@ -1,5 +1,6 @@
-#include <pybind11/pybind11.h>
+#include <pybind11/stl.h>
 #include "swarm/event.hpp"
+#include "swarm/spsc_queue.hpp"
 
 namespace py = pybind11;
 
@@ -17,5 +18,12 @@ PYBIND11_MODULE(drone_swarm_py, m) {
         .def_readwrite("target_id", &swarm::Event::target_id)
         .def_readwrite("x", &swarm::Event::x)
         .def_readwrite("y", &swarm::Event::y);
+
+    py::class_<swarm::SpscQueue<int, 16>>(m, "SpscQueueInt16")
+        .def(py::init<>())
+        .def("push", &swarm::SpscQueue<int, 16>::push)
+        .def("pop", &swarm::SpscQueue<int, 16>::pop)
+        .def("size", &swarm::SpscQueue<int, 16>::size)
+        .def("empty", &swarm::SpscQueue<int, 16>::empty);
 }
 

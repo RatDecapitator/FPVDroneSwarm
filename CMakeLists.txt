@@ -15,5 +15,10 @@ target_link_libraries(drone_swarm_py PRIVATE drone_swarm_core)
 target_include_directories(drone_swarm_py PRIVATE include)
 
 if(MINGW)
-    target_link_options(drone_swarm_py PRIVATE -static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic)
+    target_link_libraries(drone_swarm_py PRIVATE -static -lpthread -static-libgcc -static-libstdc++)
 endif()
+
+
+add_executable(thread_hello src/thread_hello.cpp)
+
+add_executable(atomic_hello src/atomic_hello.cpp)
