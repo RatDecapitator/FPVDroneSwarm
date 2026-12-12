@@ -22,3 +22,6 @@ endif()
 add_executable(thread_hello src/thread_hello.cpp)
 
 add_executable(atomic_hello src/atomic_hello.cpp)
+
+add_executable(test_spsc_concurrent src/test_spsc_concurrent.cpp)
+target_link_libraries(test_spsc_concurrent PRIVATE drone_swarm_core)
