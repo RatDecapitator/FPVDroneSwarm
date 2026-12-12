@@ -2,11 +2,14 @@
 #include "swarm/event.hpp"
 #include "swarm/event_bus.hpp"
 #include "swarm/drone_agent.hpp"
+#include "swarm/score.hpp"
 #include "swarm/spsc_queue.hpp"
 
 namespace py = pybind11;
 
 PYBIND11_MODULE(drone_swarm_py, m) {
+    m.def("compute_score", &swarm::compute_score);
+
     py::enum_<swarm::EventType>(m, "EventType")
         .value("TARGET_DETECTED", swarm::EventType::TARGET_DETECTED)
         .value("TARGET_DESTROYED", swarm::EventType::TARGET_DESTROYED)
