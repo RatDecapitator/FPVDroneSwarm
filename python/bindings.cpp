@@ -4,6 +4,7 @@
 #include "swarm/drone_agent.hpp"
 #include "swarm/score.hpp"
 #include "swarm/spsc_queue.hpp"
+#include "swarm/cost_map.hpp"
 
 namespace py = pybind11;
 
@@ -51,5 +52,13 @@ PYBIND11_MODULE(drone_swarm_py, m) {
         .value("IN_FLIGHT_MID", swarm::DroneAgent::State::IN_FLIGHT_MID)
         .value("IN_FLIGHT_LATE", swarm::DroneAgent::State::IN_FLIGHT_LATE)
         .value("DESTROYED", swarm::DroneAgent::State::DESTROYED);
+
+    py::class_<swarm::CostMap>(m, "CostMap")
+        .def(py::init<int, int>())
+        .def("at", &swarm::CostMap::at)
+        .def("set", &swarm::CostMap::set)
+        .def("route_cost", &swarm::CostMap::route_cost)
+        .def("width", &swarm::CostMap::width)
+        .def("height", &swarm::CostMap::height);
 }
 
