@@ -1,6 +1,7 @@
 #include <pybind11/stl.h>
 #include "swarm/event.hpp"
 #include "swarm/event_bus.hpp"
+#include "swarm/drone_agent.hpp"
 #include "swarm/spsc_queue.hpp"
 
 namespace py = pybind11;
@@ -32,5 +33,20 @@ PYBIND11_MODULE(drone_swarm_py, m) {
         .def("publish", &swarm::EventBus::publish)
         .def("poll", &swarm::EventBus::poll)
         .def("drone_count", &swarm::EventBus::drone_count);
+
+    py::class_<swarm::DroneAgent> drone_agent(m, "DroneAgent");
+    drone_agent
+        .def(py::init<swarm::EventBus&, int>(), py::keep_alive<1, 2>())
+        .def("update", &swarm::DroneAgent::update)
+        .def("state", &swarm::DroneAgent::state)
+        .def("drone_id", &swarm::DroneAgent::drone_id);
+
+    py::enum_<swarm::DroneAgent::State>(drone_agent, "State")
+        .value("IDLE", swarm::DroneAgent::State::IDLE)
+        .value("ASSIGNED", swarm::DroneAgent::State::ASSIGNED)
+        .value("IN_FLIGHT_EARLY", swarm::DroneAgent::State::IN_FLIGHT_EARLY)
+        .value("IN_FLIGHT_MID", swarm::DroneAgent::State::IN_FLIGHT_MID)
+        .value("IN_FLIGHT_LATE", swarm::DroneAgent::State::IN_FLIGHT_LATE)
+        .value("DESTROYED", swarm::DroneAgent::State::DESTROYED);
 }
 

@@ -3,7 +3,7 @@ project(DroneSwarm LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(drone_swarm_core STATIC src/event.cpp src/event_bus.cpp)
+add_library(drone_swarm_core STATIC src/event.cpp src/event_bus.cpp src/drone_agent.cpp)
 target_include_directories(drone_swarm_core PUBLIC include)
 
 add_executable(drone_swarm src/main.cpp)
